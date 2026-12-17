@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "offpalette"
+version = "1.0.0"
+description = "Original color palettes and font pairs that never repeat, with a linter for AI-slop design tells."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["design", "color", "palette", "typography", "agent-skill", "lint", "oklch", "design-tokens"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Multimedia :: Graphics",
+]
+
+[project.optional-dependencies]
+image = ["pillow>=9.1"]
+
+[project.scripts]
+offpalette = "offpalette.core:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+offpalette = ["data/*.json"]
+
+[tool.ruff]
+line-length = 170
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM"]
+ignore = ["E701", "E702", "E741", "E731", "SIM102", "SIM105", "SIM108", "UP015", "UP031", "UP032", "B905"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/offpalette/core.py" = ["E501"]
+"src/offpalette/tokens.py" = ["E501"]
+"src/offpalette/lint.py" = ["E501"]
+"tools/build_examples.py" = ["E501"]
+"tests/*" = ["E401", "E402", "E501", "SIM115", "B018", "UP"]

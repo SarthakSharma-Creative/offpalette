@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eastbank Tool Library: borrow the drill, keep the weekend</title>
+<meta name="description" content="A lending library for tools in the Eastbank neighbourhood. Join for $30 a year or pay what you can, borrow for up to four days.">
+<meta name="theme-color" content="#f5ebe0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p-bg: #f7ebdc; --p-surface: #bfdcef; --p-ink: #181600; --p-muted: #5b5d37;
+  --p-accent: #025f85; --p-accent-ink: #f7ebdc; --p-action: #025f85; --p-action-ink: #f7ebdc;
+  --p-inv-bg: #181600; --p-inv-surface: #242209; --p-inv-ink: #f7ebdc; --p-inv-muted: #99927e;
+  --p-inv-accent: #f7ebdc; --p-inv-accent-ink: #181600; --p-inv-action: #f7ebdc; --p-inv-action-ink: #181600;
+  --font-display: "Special Elite", "Courier New", ui-monospace, monospace;
+  --font-text: "Work Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+}
+</style>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--p-bg);color:var(--p-ink);font:18px/1.6 var(--font-text)}
+a{color:var(--p-action)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{padding:28px 0;display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+header b{font:400 22px var(--font-display)}
+nav{display:flex;gap:28px;font-size:16px}nav a{color:var(--p-ink);text-decoration:none;border-bottom:1px solid var(--p-ink)}
+.hero{padding:clamp(40px,8vw,96px) 0 clamp(40px,7vw,80px)}
+h1{font:400 clamp(44px,8.4vw,112px)/.98 var(--font-display);max-width:13ch;letter-spacing:var(--display-tracking)}
+.lede{font-size:21px;max-width:34ch;margin:28px 0 32px}
+.btn{display:inline-block;background:var(--p-action);color:var(--p-action-ink);padding:14px 26px;font-weight:700;text-decoration:none;border-radius:6px}
+.btn+.btn{background:none;color:var(--p-ink);border:2px solid var(--p-ink);margin-left:12px}
+h2{font:400 clamp(30px,4.4vw,52px)/1.05 var(--font-display);margin-bottom:28px}
+section{padding:clamp(40px,6vw,72px) 0;border-top:2px solid var(--p-ink)}
+.ledger{display:grid;gap:0}
+.row{display:grid;grid-template-columns:5ch 1fr auto;gap:20px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--p-ink) 30%,transparent);align-items:baseline}
+.row .n{font:400 16px var(--font-display);color:var(--p-muted)}
+.row .t{font:400 24px var(--font-display)}.row .t small{display:block;font:400 16px var(--font-text);color:var(--p-muted)}
+.row .d{font:700 16px var(--font-text);color:var(--p-action)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,72px)}
+ol{list-style:none;counter-reset:s;display:grid;gap:18px}
+ol li{counter-increment:s;display:grid;grid-template-columns:3ch 1fr}
+ol li:before{content:counter(s) ".";font:400 24px var(--font-display)}
+.card{background:var(--p-surface);padding:28px;border-radius:6px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:6px 24px}.card dt{font:400 18px var(--font-display)}
+footer{padding:36px 0 56px;border-top:2px solid var(--p-ink);font-size:16px;color:var(--p-muted)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.row{grid-template-columns:4ch 1fr}.row .d{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><b>Eastbank Tool Library</b><nav><a href="#catalog">Catalog</a><a href="#join">Join</a><a href="#hours">Hours</a></nav></header>
+<main>
+<div class="hero">
+<h1>Borrow the drill. Keep the weekend.</h1>
+<p class="lede">1,240 tools on open shelves in the basement of St. Anne's hall. Join once, borrow for up to four days, bring it back clean.</p>
+<a class="btn" href="#join">Join for $30 a year</a><a class="btn" href="#catalog">Browse the catalog</a>
+</div>
+<section id="catalog">
+<h2>Four cards from the drawer</h2>
+<div class="ledger">
+<div class="row"><span class="n">0147</span><span class="t">Cordless drill, 18 volt<small>Two batteries, a 30-bit case, and a spare chuck key</small></span><span class="d">4 days</span></div>
+<div class="row"><span class="n">0312</span><span class="t">Wet tile saw<small>Bring a bucket; the blade is yours to replace if you crack it</small></span><span class="d">2 days</span></div>
+<div class="row"><span class="n">0588</span><span class="t">Ladder, 6 foot fiberglass<small>Rated to 250 pounds; the feet are checked every month</small></span><span class="d">4 days</span></div>
+<div class="row"><span class="n">0901</span><span class="t">Post-hole digger<small>Two-handed, with a 4-inch auger bit in the car boot</small></span><span class="d">3 days</span></div>
+</div>
+</section>
+<section id="join" class="cols">
+<div>
+<h2>How borrowing works</h2>
+<ol>
+<li><span>Join at the desk with a photo ID. Membership is $30 a year, or pay what you can.</span></li>
+<li><span>Pick a tool. A volunteer types its loan card and stamps the due date.</span></li>
+<li><span>Return it by the date. Late tools pause your card until they are back.</span></li>
+</ol>
+</div>
+<div class="card" id="hours">
+<h2>Hours</h2>
+<dl><dt>Tuesday</dt><dd>5 to 8 in the evening</dd><dt>Thursday</dt><dd>5 to 8 in the evening</dd><dt>Saturday</dt><dd>10 in the morning to 2</dd></dl>
+<p style="margin-top:20px">St. Anne's hall, basement door on Fulton Street.</p>
+</div>
+</section>
+</main>
+<footer>Eastbank Tool Library is run by volunteers. Sample content for a design test.</footer>
+</div>
+</body>
+</html>

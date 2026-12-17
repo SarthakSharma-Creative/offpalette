@@ -19,7 +19,8 @@ Sources: color-proportion practice (60-30-10, 3-5 core colors, saturation reserv
 - **Value gap (enforced).** Dominant and accent differ in lightness by at least 0.12 OKLCH L, so they do not vibrate against each other.
 - **Light has a temperature (enforced, judge the choice).** Real surfaces shift hue as they get lighter or darker. `--light warm` (default): highlights drift warm, shadows drift cool. `--light cool` reverses it (fluorescent, sea, night). `--light neutral` disables it. Pick from the concept: tungsten shop sign, warm; hospital corridor, cool.
 - **Blues and purples read darker (enforced).** Dominants in the 230-320 degree range are lifted slightly in lightness.
-- **Contrast (enforced).** 7:1 body text on ground, 3:1 display text on the dominant. No pure black or white.
+- **Color vision (enforced as a warning).** Dominant, accent and ground are checked under protanopia, deuteranopia and tritanopia; a lightness gap is the fix, never hue alone.
+- **Contrast (enforced).** At least 12:1 body text on the ground (production median is above 17:1), 3:1 display text on the dominant. No pure black or white.
 - **Real pigments are not neon (judge).** Print and paint colors are slightly dirty. Prefer `muted` unless the object is emissive (neon, LED, CRT) or a loud ink.
 
 ## 3. Type rules
@@ -80,8 +81,27 @@ Answer in one line each, then build:
 4. Swap test: would this fit another subject unchanged?
 5. Slop scan: does anything on the `avoid` list appear? If yes, remove it before showing.
 
-## 7. Extending the font table
-`fonts.json` holds `[class, width, x-height, mood, role]` per family. Values are approximate; check a specimen. For a font not listed, pass `--display-meta` and `--text-meta` (for example `class=serif,width=normal,xh=low,mood=formal`). Add verified entries by pull request.
+## 8. What the reference corpus shows
+`offpalette inspire` and `rank` use measurements of 115 real design systems (voltagent/awesome-design-md, MIT; see `THIRD_PARTY_NOTICES.md`). These are production sites, not award winners: Awwwards has no open dataset and does not permit scraping, so it is not part of the data. Rebuild the numbers with `tools/build_references.py`. What the data says, and what the skill does about it:
+- **Inter is everywhere.** 24 of 115 systems (21%) use it, which is why it is banned and why a face missing from the corpus earns a small bonus in `rank`.
+- **Body text is high contrast.** Median 17.9:1, fifth percentile 13.6:1. The palette generator now guarantees at least 12:1 (it used to be 7:1).
+- **Canvases are almost neutral.** Median ground chroma 0.0, 95th percentile 0.008. A tinted ground (manila, parchment) is a deliberate choice, not the default; the cream-ground rule and `--justify` already treat it that way.
+- **One family is normal.** 61% use a single typeface for display and body, so a single-family build is allowed when the family's role is `both`; contrast then comes from weight, size and spacing.
+- **Dark grounds are the minority** (17%), so dark is an expressive choice that should be earned by the concept.
+- **Accent volume.** Median brand-color chroma 0.154, 95th percentile 0.241. An accent louder than that is flagged as a note.
+- **Vibe mix.** 50% vibrant, 6% balanced, 43% minimal by primary-color chroma.
+
+Use the corpus to learn structure (how one action color is held against a near-neutral ground), never to copy a brand's colors or fonts.
+
+## 7. Taste Skill alignment
+[Taste Skill](https://www.tasteskill.dev) (MIT, Leon Lin) is the companion that builds the page. The two share these rules, so a handed-off palette passes its checks:
+- Violet and lavender are never used (Taste Skill turns hues of about 270-330 degrees to blue or rose; offpalette rejects 262-330).
+- Reading text is 16px or larger with strong contrast, nothing is under 13px, labels are sentence case, and italic is for quotes and attributions only.
+- Cyan glows and shader effects belong to tech pages, not to a bakery or a clinic.
+Where they differ, offpalette owns palette and fonts; Taste Skill owns layout, copy, photographs and the browser gate. `handoff` passes the colors through Taste Skill's `brand` command and replaces its font library pick with the offpalette pair.
+
+## 9. Extending the font table
+`src/offpalette/data/fonts.json` holds `[class, width, x-height, mood, role]` per family. Values are approximate; check a specimen. For a font not listed, pass `--display-meta` and `--text-meta` (for example `class=serif,width=normal,xh=low,mood=formal`). Add verified entries by pull request.
 
 ## Sources
 - Google Fonts Knowledge, typeface pairing and x-height: fonts.google.com/knowledge
@@ -91,6 +111,7 @@ Answer in one line each, then build:
 - Adobe Express, common color theory mistakes: adobe.com/express/learn/blog/common-color-theory-mistakes
 - Nielsen Norman Group, color to enhance design: nngroup.com/articles/color-enhance-design
 - Design Axioms, hue shifting: design-axioms.github.io/color/concepts/hue-shifting.html
+- Taste Skill, design skill for AI coding agents: tasteskill.dev (github.com/Leonxlnx/taste-skill)
 - DEV Community, "How to Make Your Website Not Look AI-Generated" (Slopstrap tells): dev.to/alanwest
 - Impeccable, catalog of AI-slop patterns: impeccable.style/slop
 - Paralect, "Signs of AI slop in design": paralect.com/blog/signs-of-ai-slop-in-design

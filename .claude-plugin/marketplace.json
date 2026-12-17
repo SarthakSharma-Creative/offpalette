@@ -1,0 +1,19 @@
+{
+  "name": "offpalette",
+  "description": "offpalette 1.0.0: original color palettes and font pairs that never repeat, with a linter for AI-slop design tells.",
+  "owner": { "name": "offpalette contributors" },
+  "plugins": [
+    {
+      "name": "offpalette",
+      "description": "Original palettes and font pairs for any subject, checked against researched taste rules, never repeating an earlier result, with lint for AI-slop tells and a handoff to Taste Skill.",
+      "version": "1.0.0",
+      "source": "./",
+      "skills": ["./skills/offpalette"],
+      "author": { "name": "offpalette contributors" },
+      "homepage": "https://github.com/<your-username>/offpalette",
+      "repository": "https://github.com/<your-username>/offpalette",
+      "license": "MIT",
+      "keywords": ["skills", "design", "color", "palette", "typography", "lint", "design-tokens"]
+    }
+  ]
+}

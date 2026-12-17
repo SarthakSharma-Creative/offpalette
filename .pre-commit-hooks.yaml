@@ -1,0 +1,6 @@
+- id: offpalette-lint
+  name: offpalette lint
+  description: Block commits that add AI-slop design tells (gradient text, violet, italic accent words, generic copy and more).
+  entry: offpalette lint
+  language: python
+  files: \.(html?|css|vue|svelte|astro|jsx|tsx)$

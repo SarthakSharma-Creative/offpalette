@@ -1,0 +1,9 @@
+[
+ {"slug":"night-shift-bakery","subject":"night-shift bakery","concept":"Soviet bread-wrapper labels - 1970s","h1":28,"h2":95,"display":"Bowlby One","text":"IBM Plex Mono","ground":"light","vibe":"vibrant","light":"warm","seed":1},
+ {"slug":"jazz-festival","subject":"jazz festival","concept":"Reel-to-reel tape box spines - 1960s","h1":195,"h2":50,"display":"Rozha One","text":"Karla","ground":"dark","vibe":"balanced","light":"warm","seed":2},
+ {"slug":"dental-clinic","subject":"dental clinic","concept":"Enamel pharmacy signs - 1950s","h1":150,"h2":15,"display":"Chonburi","text":"Work Sans","ground":"light","vibe":"balanced","light":"cool","seed":3},
+ {"slug":"stoneware-studio","subject":"stoneware studio","concept":"Salt-glaze stoneware jar stamps - 1900s","h1":70,"h2":38,"display":"Gloock","text":"Public Sans","ground":"light","vibe":"minimal","light":"warm","seed":4},
+ {"slug":"tool-library","subject":"neighbourhood tool library","concept":"Typed tool-loan cards in a catalog drawer - 1950s","h1":85,"h2":235,"display":"Special Elite","text":"Work Sans","ground":"light","vibe":"vibrant","light":"warm","accent_tone":"deep","justify":"manila card stock is a real cream-yellow ground","seed":5,"page":"tool-library-site/index.html"},
+ {"slug":"record-shop","subject":"independent record shop","concept":"Kraft record-sleeve catalogue stamps - 1970s","h1":68,"h2":195,"display":"Young Serif","text":"Karla","ground":"light","vibe":"balanced","light":"cool","accent_tone":"deep","prebuilt":true,
+  "palette":{"dominant":"#987959","accent":"#066465","neutral":"#fbece5","dark":"#231200","mid":"#b0a672","tint":"#bae0e0"}}
+]

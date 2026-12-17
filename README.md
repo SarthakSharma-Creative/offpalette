@@ -28,7 +28,7 @@ Roles: dominant, accent, tinted neutral, dark, plus mid and tint. Body text on t
 
 Random seeds only decide where to start. Taste is enforced. The rules come from researched pairing and color practice and are written down in `taste.md` with sources.
 
-Type, checked by `build` against `fonts.json` (class, width, x-height, mood, role):
+Type, checked by `build` against `src/offpalette/data/fonts.json` (class, width, x-height, mood, role):
 - a display face and a text face need visible contrast plus one shared trait
 - same classification and width without weight contrast is rejected as typographic mud
 - formal faces cannot pair with casual or playful ones
@@ -50,7 +50,44 @@ Anti-slop, from research on what makes pages read as AI-made:
 
 Judgment calls (concept craft, the swap test, the evidence test) are in `taste.md` and are part of the agent's flow.
 
+## Build a website with Taste Skill
+
+offpalette pairs with [Taste Skill](https://www.tasteskill.dev) by Leon Lin (MIT), which builds the page: layout, photographs, copy rules and a browser check at desktop, tablet and phone widths. offpalette decides the look; Taste Skill builds it.
+
+```
+npx skills add Leonxlnx/taste-skill           # needs Node 22+ and Chrome, Edge or Chromium
+offpalette build ...       # saves the palette and fonts
+offpalette handoff --page place --out brand-block.html
+```
+
+`handoff` runs Taste Skill's own `brand` command with your colors (the accent is the role that holds 3:1 on the ground), then swaps in your fonts, since Taste Skill's type library is fixed. If Taste Skill is not found, it prints the command and the install line. Page kinds: `software`, `gaming`, `product`, `service`, `place`. offpalette contains no Taste Skill code.
+
+## Taste from data
+
+`offpalette inspire --vibe vibrant --hue 250` lists real production design systems with the same vibe, from a measured corpus of 115 systems (voltagent/awesome-design-md, MIT). `rank` and `build` compare your result with it: an accent louder than 95% of the corpus, or a display font used by many production systems, shows up as a note. The measurements also set the floor for body-text contrast (12:1) and allow single-family systems, since 61% of the corpus uses one family. The corpus is production sites, not award winners; Awwwards has no open dataset. Rebuild it with `python3 tools/build_references.py <clone of awesome-design-md>`.
+
+## More commands
+
+```
+offpalette inspire --vibe minimal --ground light   # real systems to study
+offpalette rank candidates.json --vibe balanced   # score several concepts, save nothing
+offpalette from-image reference.jpg               # hue evidence from a photo (needs Pillow)
+offpalette export --format tailwind --out tailwind.config.js   # or css, tokens
+offpalette lint page.html                         # AI-slop tells in a finished page
+```
+
+- **rank** scores each candidate on every rule, distance from recent results, font-pair strength, vibe fit, contrast and color-vision safety, then names the best.
+- **export** writes 50-900 tonal scales for every role, semantic colors (danger, warning, success, info) kept in the palette's family, an opposite-ground twin, and fonts. Formats: CSS variables, Tailwind config, W3C design tokens (readable by Tokens Studio for Figma).
+- **lint** flags gradient text, violet and cream, one italic word in a headline, banned fonts, generic copy, undefined CSS variables, markup leaked into CSS, badge pills, left stripes, three identical icon cards, tracked capitals and tiny text, with line numbers. Exit code 1 on any FAIL. The shipped examples pass.
+- Every build also checks that dominant, accent and ground stay distinguishable under protanopia, deuteranopia and tritanopia.
+
 ## Install
+
+```
+pipx install git+https://github.com/<your-username>/offpalette     # the `offpalette` command
+npx skills add <your-username>/offpalette                          # the agent skill (self-contained)
+offpalette doctor                                                  # checks your setup
+```
 
 Copy this folder into your agent's skills folder:
 
@@ -58,19 +95,20 @@ Copy this folder into your agent's skills folder:
 git clone https://github.com/<your-username>/offpalette <skills folder>/offpalette
 ```
 
-Requires Python 3.8 or newer. No packages. The preview loads fonts from Google Fonts, so it needs a network connection to show the real typefaces.
+Requires Python 3.9 or newer. No packages (Pillow is optional, for `from-image`). The preview loads fonts from Google Fonts, so it needs a network connection to show the real typefaces.
 
 ## Use
 
 Ask your agent for a palette, fonts or a brand look, or say "another one" to re-roll. Manual use:
 
 ```
-python3 scripts/offpalette.py seed
-python3 scripts/offpalette.py build --subject "jazz festival" \
+offpalette seed
+offpalette build --subject "jazz festival" \
   --concept "Reel-to-reel tape box spines - 1960s" --h1 195 --h2 50 \
   --display "Rozha One" --text "Karla" --ground dark --vibe balanced --light warm --out preview.html
-python3 scripts/offpalette.py history          # past results
-python3 scripts/offpalette.py history --clear  # start fresh
+offpalette history          # past results
+offpalette history --clear  # start fresh
+offpalette handoff --page place   # feed the last result to Taste Skill
 ```
 
 `--dry-run` checks a candidate without recording it. `--verify-fonts` confirms each family exists on Google Fonts (needs network).
@@ -79,24 +117,28 @@ History is stored in `~/.local/state/offpalette/history.jsonl` (or `$XDG_STATE_H
 
 ## Examples
 
-Generated with the commands above. Open the files in `examples/` in a browser:
+Open `examples/index.html` for the gallery. Each demo is a real run, reproducible with `python3 tools/build_examples.py`:
 
-- `night-shift-bakery.html`: Soviet bread-wrapper labels
-- `jazz-festival.html`: reel-to-reel tape box spines
-- `dental-clinic.html`: enamel pharmacy signs
-- `stoneware-studio.html`: salt-glaze stoneware stamps (minimal vibe)
+- `night-shift-bakery`: Soviet bread-wrapper labels (vibrant)
+- `jazz-festival`: reel-to-reel tape box spines (balanced, dark)
+- `dental-clinic`: enamel pharmacy signs (balanced, cool light)
+- `stoneware-studio`: salt-glaze stoneware stamps (minimal)
+- `tool-library`: typed loan cards, plus `tool-library-site/`, a real page built with the handed-off palette (it needs `--allow cream-ground` because manila really is cream)
+- `record-shop`: kraft record-sleeve catalogue stamps (balanced, cool light)
 
 ## Limits
 
 - Hue and font choices come from the agent, so quality depends on the concept it picks. The script blocks repeats and defaults; it cannot judge taste.
 - History is local to one machine.
-- Font names are only format-checked unless `--verify-fonts` is used. `fonts.json` metadata is approximate; fonts not in it need `--display-meta` / `--text-meta`.
+- Font names are only format-checked unless `--verify-fonts` is used. `src/offpalette/data/fonts.json` metadata is approximate; fonts not in it need `--display-meta` / `--text-meta`.
 
 ## Tests
 
 ```
 python3 -m unittest discover -s tests -v
 ```
+
+62 tests run in about five seconds. An optional end-to-end test hands three palettes to Taste Skill and runs its browser gate; see `CONTRIBUTING.md`.
 
 ## License
 

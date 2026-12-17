@@ -1,0 +1,35 @@
+name: offpalette lint
+description: Fail a workflow when HTML, CSS, Vue, Svelte, Astro, JSX or TSX ships the AI-slop design tells.
+branding:
+  icon: check-circle
+  color: gray-dark
+inputs:
+  paths:
+    description: Space-separated files or folders to check.
+    default: "."
+  allow:
+    description: Comma-separated rule ids to allow, for documented exceptions (for example violet,pure-bw).
+    default: ""
+  python-version:
+    description: Python version to run on.
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+    - name: Install offpalette
+      shell: bash
+      run: pip install "${{ github.action_path }}"
+    - name: Lint
+      shell: bash
+      env:
+        OP_PATHS: ${{ inputs.paths }}
+        OP_ALLOW: ${{ inputs.allow }}
+      run: |
+        if [ -n "$OP_ALLOW" ]; then
+          offpalette lint $OP_PATHS --format github --allow "$OP_ALLOW"
+        else
+          offpalette lint $OP_PATHS --format github
+        fi
